@@ -1,0 +1,23 @@
+{
+  "id": "break-skip",
+  "name": "Break Skip",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "In Rhythm Play, SPACE skips a long stretch without notes (a story scene in the middle of a song, a long intro), as in osu!. The music fades, the song runs forward along an eased curve and lands 2.5 seconds before the next note. Every chart and scene event of the skipped part still happens, and nothing about the score changes.",
+  "games": ["vivid/stasis 6.2.2.2 (Steam)", "vivid/stasis 1.0.0 (offline)"],
+
+  "flags": {
+    // The game plays the music through its own audio engine (the conductor
+    // reads the song time from it). Without it only GameMaker audio is used.
+    "precise_audio": { "function": "precise_audio_set_time" }
+  },
+
+  "patches": [
+    { "script": "vsmod_break_skip", "file": "break_skip.gml" },
+
+    // Only new events: none of the game's own code is edited.
+    { "event": "o_songselect_newconfirm", "type": "EndStep", "file": "panel_end_step.gml" },
+    { "event": "cc", "type": "Step", "file": "conductor_step.gml" },
+    { "event": "cc", "type": "DrawGUIEnd", "file": "conductor_draw_gui_end.gml" }
+  ]
+}
